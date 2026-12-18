@@ -46,6 +46,13 @@ pytest -m live
 
 ## Release & Marketplace Deployment Process
 
-1. Bump the version in `custom_components/mymeter/manifest.json` and `pyproject.toml`.
-2. Verify CI passes on `main` (tests, `ruff`, `mypy`, `hassfest`, and Marketplace/HACS validation).
-3. Publish a GitHub Release with a matching semantic version tag (e.g., `v0.1.0`). The Home Assistant Marketplace reads `hacs.json` and automatically surfaces new GitHub releases under **Settings → Updates**.
+Releases are automated via `.github/workflows/release.yml` (backed by `scripts/bump_version.py`):
+
+1. When changes under `custom_components/mymeter/`, `hacs.json`, or `pyproject.toml` are pushed to `main`/`master`, the Release workflow runs `ruff`, `mypy`, and `pytest`.
+2. If no `v*` tag exists yet, it publishes the initial `v0.1.0` release. On subsequent pushes, it automatically increments the version based on Conventional Commits (`feat:` → minor, `BREAKING CHANGE:` / `!:` → major, everything else → patch), commits the updated `manifest.json` and `pyproject.toml`, pushes tag `vX.Y.Z`, and publishes a GitHub Release with categorized release notes.
+3. You can also trigger the **Release** workflow manually via **Actions → Release → Run workflow** to pick `patch`/`minor`/`major`, specify an explicit version, or publish a pre-release. Add `[skip release]` to a commit message to skip an automatic release.
+4. To preview a version bump and release notes locally before pushing:
+
+   ```bash
+   python scripts/bump_version.py --dry-run
+   ```

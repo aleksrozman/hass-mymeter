@@ -103,9 +103,8 @@ Or add it manually in Home Assistant:
 - **Via Home Assistant Marketplace**: The Marketplace creates an update entity for each installed repository. When a new release is available, it appears under **Settings → Updates** alongside Home Assistant updates. Install it from there and restart Home Assistant when prompted by Repairs.
 - **Manual**: Replace `<config>/custom_components/mymeter` with the latest version and restart Home Assistant.
 - **Deploying a new release (maintainers)**:
-  1. Update `"version"` in `custom_components/mymeter/manifest.json` and `version` in `pyproject.toml`.
-  2. Run all checks (`ruff check .`, `ruff format --check .`, `mypy`, `pytest`).
-  3. Commit, push, and publish a matching GitHub Release tag (e.g., `v0.1.0`). The Home Assistant Marketplace automatically detects new GitHub releases (using the repository's `hacs.json` metadata).
+  - **Automated (default):** Pushing changes under `custom_components/mymeter/`, `hacs.json`, or `pyproject.toml` to `main`/`master` triggers [`.github/workflows/release.yml`](.github/workflows/release.yml), which runs `ruff`, `mypy`, and `pytest`, increments the semantic version (`fix:`/other → patch, `feat:` → minor, `BREAKING CHANGE:` or `!:` → major; initial untagged repo releases `v0.1.0`), updates `manifest.json` and `pyproject.toml`, tags `vX.Y.Z`, and publishes a GitHub Release with categorized release notes. Include `[skip release]` in a commit message to skip cutting a release on that push.
+  - **Manual:** Run the **Release** workflow manually from the GitHub Actions tab (`workflow_dispatch`) to choose `auto`, `patch`, `minor`, `major`, an explicit version, or mark a pre-release. The Home Assistant Marketplace reads `hacs.json` and surfaces new GitHub releases under **Settings → Updates**.
 
 ---
 
