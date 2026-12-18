@@ -1,0 +1,103 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to MyMeter Portal",
+        "description": "Enter your utility's MyMeter portal URL (https://...) and login credentials.",
+        "data": {
+          "portal_url": "Portal URL",
+          "username": "Username",
+          "password": "Password",
+          "timezone": "Portal Timezone"
+        },
+        "data_description": {
+          "portal_url": "Base HTTPS URL of your utility's MyMeter portal (for example, https://mymeter.example-utility.gov)",
+          "timezone": "IANA timezone used by your utility portal (defaults to your Home Assistant timezone)"
+        }
+      },
+      "select_accounts": {
+        "title": "Select Accounts & Meters",
+        "description": "Choose which accounts and meters from {utility_name} to add to Home Assistant.",
+        "data": {
+          "selected_meters": "Accounts & Meters"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reauthenticate MyMeter",
+        "description": "Your credentials for {portal_url} are no longer valid. Please enter your updated login details.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "invalid_auth": "Invalid authentication",
+      "invalid_url": "Please enter a valid https:// portal URL.",
+      "invalid_timezone": "Please enter a valid IANA timezone (for example, America/Chicago).",
+      "password_expired": "Your portal password has expired. Please update it on the utility website first.",
+      "auth_challenge": "This portal requires an interactive security challenge (secret question, MFA, or CAPTCHA) that is not supported.",
+      "no_meters_found": "No supported meters were found on this account.",
+      "no_meters_selected": "Please select at least one account or meter.",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "Account is already configured",
+      "reauth_successful": "Re-authentication was successful"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "MyMeter Options",
+        "data": {
+          "water_cost": "Water Cost"
+        },
+        "data_description": {
+          "water_cost": "Cost per 1,000 gallons (or per 1 CCF / cubic meter if your utility bills in those units). Set to 0 to disable cost tracking."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "water_meter_reading": {
+        "name": "Last water meter reading"
+      },
+      "average_usage_weekday": {
+        "name": "Average usage weekdays over last 30 days"
+      },
+      "average_usage_weekend": {
+        "name": "Average usage weekends over last 30 days"
+      },
+      "average_usage_all": {
+        "name": "Average usage over last 30 days"
+      },
+      "highest_usage_all": {
+        "name": "Highest usage over last 30 days"
+      },
+      "highest_usage_all_time": {
+        "name": "Date of highest usage over last 30 days"
+      },
+      "latest_daily_usage": {
+        "name": "Latest daily usage"
+      },
+      "usage_since_last_bill": {
+        "name": "Usage since last bill"
+      },
+      "current_balance": {
+        "name": "Current balance"
+      },
+      "bill_due_date": {
+        "name": "Bill due date"
+      },
+      "last_bill_usage": {
+        "name": "Last bill usage"
+      },
+      "last_bill_amount": {
+        "name": "Last bill amount"
+      }
+    }
+  }
+}

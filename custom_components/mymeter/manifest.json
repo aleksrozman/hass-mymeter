@@ -1,0 +1,13 @@
+{
+  "domain": "mymeter",
+  "name": "MyMeter",
+  "codeowners": ["@aleksrozman"],
+  "config_flow": true,
+  "dependencies": ["recorder"],
+  "documentation": "https://github.com/aleksrozman/hass-mymeter",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/aleksrozman/hass-mymeter/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
