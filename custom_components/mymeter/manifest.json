@@ -1,9 +1,8 @@
 {
   "domain": "mymeter",
   "name": "MyMeter",
-  "codeowners": [
-    "@aleksrozman"
-  ],
+  "categories": ["water.meters_leak_detection", "energy.meters_monitoring"],
+  "codeowners": ["@aleksrozman"],
   "config_flow": true,
   "dependencies": [
     "recorder"

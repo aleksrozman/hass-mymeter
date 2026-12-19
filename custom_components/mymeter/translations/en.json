@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Connect to MyMeter Portal",
-        "description": "Enter your utility's MyMeter portal URL (https://...) and login credentials.",
+        "description": "Enter your utility's MyMeter HTTPS portal URL and login credentials.",
         "data": {
           "portal_url": "Portal URL",
           "username": "Username",
@@ -11,7 +11,7 @@
           "timezone": "Portal Timezone"
         },
         "data_description": {
-          "portal_url": "Base HTTPS URL of your utility's MyMeter portal (for example, https://mymeter.example-utility.gov)",
+          "portal_url": "Base HTTPS URL of your utility's MyMeter portal (for example, {example_url})",
           "timezone": "IANA timezone used by your utility portal (defaults to your Home Assistant timezone)"
         }
       },
@@ -34,7 +34,7 @@
     "error": {
       "cannot_connect": "Failed to connect",
       "invalid_auth": "Invalid authentication",
-      "invalid_url": "Please enter a valid https:// portal URL.",
+      "invalid_url": "Please enter a valid HTTPS portal URL.",
       "invalid_timezone": "Please enter a valid IANA timezone (for example, America/Chicago).",
       "password_expired": "Your portal password has expired. Please update it on the utility website first.",
       "auth_challenge": "This portal requires an interactive security challenge (secret question, MFA, or CAPTCHA) that is not supported.",

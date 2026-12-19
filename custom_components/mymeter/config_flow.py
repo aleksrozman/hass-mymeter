@@ -199,7 +199,14 @@ class MyMeterConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
                 ): str,
             }
         )
-        return self.async_show_form(step_id="user", data_schema=schema, errors=errors)
+        return self.async_show_form(
+            step_id="user",
+            data_schema=schema,
+            errors=errors,
+            description_placeholders={
+                "example_url": "https://mymeter.example-utility.gov",
+            },
+        )
 
     async def async_step_select_accounts(
         self, user_input: dict[str, Any] | None = None

@@ -203,7 +203,10 @@ class TestSensorsAndDiagnostics:
             *(d.translation_key for d in BILLING_SENSOR_DESCRIPTIONS),
         }
         for rel in ("strings.json", "translations/en.json"):
-            content = json.loads((INTEGRATION_DIR / rel).read_text(encoding="utf-8"))
+            raw = (INTEGRATION_DIR / rel).read_text(encoding="utf-8")
+            assert "http://" not in raw.lower(), f"Literal http:// URL found in {rel}"
+            assert "https://" not in raw.lower(), f"Literal https:// URL found in {rel}"
+            content = json.loads(raw)
             sensor_keys = set(content["entity"]["sensor"].keys())
             assert expected_keys <= sensor_keys, f"Missing keys in {rel}"
 
@@ -235,6 +238,14 @@ class TestSensorsAndDiagnostics:
             assert 128 <= min(w1, h1) <= 256
             assert 256 <= min(w2, h2) <= 512
             assert (w2, h2) == (w1 * 2, h1 * 2)
+
+    def test_manifest_has_categories_and_hassfest_key_order(self) -> None:
+        manifest = json.loads((INTEGRATION_DIR / "manifest.json").read_text(encoding="utf-8"))
+        keys = list(manifest.keys())
+        assert keys[:2] == ["domain", "name"]
+        assert keys[2:] == sorted(keys[2:])
+        assert isinstance(manifest.get("categories"), list)
+        assert len(manifest["categories"]) >= 1
 
     async def test_diagnostics_redacts_sensitive_fields(self) -> None:
         hass = HomeAssistant()
